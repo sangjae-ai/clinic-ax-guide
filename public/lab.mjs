@@ -24,7 +24,11 @@ function mountLab(lab) {
     const visible = filter.checked ? results.filter(row => row.review) : results;
     body.replaceChildren(...visible.map(row => {
       const element = document.createElement('tr');
-      for (const value of [row.id, row.text, row.category]) {
+      const header = document.createElement('th');
+      header.scope = 'row';
+      header.textContent = row.id;
+      element.append(header);
+      for (const value of [row.text, row.category]) {
         const cell = document.createElement('td');
         cell.textContent = value;
         element.append(cell);
