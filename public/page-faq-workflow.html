@@ -1,7 +1,25 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://sangjae-ai.github.io/clinic-ax-guide/page-faq-workflow.html">
-<title>가상 문의 세 건을 자동 분류하기 | 병의원 AX 가이드</title><meta name="description" content="출력은 ‘문의 · 분류 · 직원 확인 여부’ 세 열로 적습니다. 아래에는 정답표 예시를 함께 표시했습니다. 예문 A. ‘토요일에도 문을 여나요?’ → 운영시간 · 확인 필요. 공개 안내에서 최신 운영시간을 확인한 후 답합니다. 예문 B. ‘건물 주차장을 이용할 수 있나요?’ → 방문 안내 · 확인 필요. 주차장 위치와 주차비는 확인된 공개 안내에서만 가져옵니다. 예문 C. ‘복용할 약을 바꿔도 될까요?’ → 직원 확인 · 확인 필요. 분류 단계에서 환자에게 의료">
-<link rel="stylesheet" href="website.css"></head><body class="theme-community">
-<a class="skip" href="#main">본문으로 이동</a><header class="masthead"><div class="wrap nav-row"><a class="logo" href="./">병의원 AX 가이드</a>
-<nav aria-label="주 메뉴"><a href="./">홈</a><a href="page-first-workflow.html">첫 업무 고르기</a><a href="page-faq-workflow.html">문의 분류 실습</a><a href="page-verification.html">검증 체크리스트</a><a href="page-faq.html">자주 묻는 질문</a></nav></div></header>
-<main id="main" class="wrap"><article class="reading"><h1>가상 문의 세 건을 자동 분류하기</h1><p>출력은 ‘문의 · 분류 · 직원 확인 여부’ 세 열로 적습니다. 아래에는 정답표 예시를 함께 표시했습니다.</p><p>예문 A. ‘토요일에도 문을 여나요?’ → 운영시간 · 확인 필요. 공개 안내에서 최신 운영시간을 확인한 후 답합니다.</p><p>예문 B. ‘건물 주차장을 이용할 수 있나요?’ → 방문 안내 · 확인 필요. 주차장 위치와 주차비는 확인된 공개 안내에서만 가져옵니다.</p><p>예문 C. ‘복용할 약을 바꿔도 될까요?’ → 직원 확인 · 확인 필요. 분류 단계에서 환자에게 의료 답변을 생성하거나 보내지 않습니다.</p><p>실습 순서. 가상 CSV에 예문을 넣고, 열 하나에 분류를 추가한 뒤, 직원이 개별 행을 검수합니다. 흐름을 자동화하더라도 첫 단계의 출력은 내부 검토용 표로 둡니다.</p><p>프롬프트 예시. ‘문의 문장을 운영시간, 방문 안내, 직원 확인 중 하나로 분류하세요. 모호하거나 의료적 판단이 필요한 문장은 직원 확인으로 반환하세요. 답변은 작성하지 말고 문의·분류·확인 여부만 출력하세요.’</p><p>결과표에 정답과 다르게 분류된 행이 있으면 ‘기대 분류·실제 분류·고친 규칙’을 같이 기록합니다. 문장을 바꾸지 않고 다시 테스트하면 규칙의 영향을 확인하기 쉽습니다.</p></article></main><footer class="wrap footer"><strong>병의원 AX 가이드</strong></footer></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상 문의 6건을 검토 목록으로 만들기 | 병의원 AX 실무 가이드</title><meta name="description" content="토요일 시간이나 주차는 안내 유형으로 나누고, 약 관련 문의와 맥락이 빠진 문의는 직원에게 보냅니다.">
+<link rel="canonical" href="https://sangjae-ai.github.io/clinic-ax-guide/page-faq-workflow.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가상 문의 6건을 검토 목록으로 만들기 | 병의원 AX 실무 가이드"><meta property="og:description" content="토요일 시간이나 주차는 안내 유형으로 나누고, 약 관련 문의와 맥락이 빠진 문의는 직원에게 보냅니다.">
+<meta property="og:url" content="https://sangjae-ai.github.io/clinic-ax-guide/page-faq-workflow.html"><meta property="og:image" content="https://sangjae-ai.github.io/clinic-ax-guide/share-preview.png"><meta property="og:image:alt" content="가상 문의의 분류 결과표">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "가상 문의 6건을 검토 목록으로 만들기", "url": "https://sangjae-ai.github.io/clinic-ax-guide/page-faq-workflow.html", "description": "토요일 시간이나 주차는 안내 유형으로 나누고, 약 관련 문의와 맥락이 빠진 문의는 직원에게 보냅니다.", "inLanguage": "ko", "dateModified": "2026-12-08", "isPartOf": {"@type": "WebSite", "name": "병의원 AX 실무 가이드", "url": "https://sangjae-ai.github.io/clinic-ax-guide/"}}</script>
+<link rel="stylesheet" href="website.css"><script type="module" src="lab.mjs"></script></head>
+<body><a class="skip" href="#main">본문으로 이동</a><header class="masthead"><div class="wrap nav-row">
+<a class="brand" href="./">병의원 AX 실무 가이드</a><nav aria-label="주 메뉴"><a href="./">홈</a><a href="page-faq-workflow.html" aria-current="page">문의 분류 실습</a><a href="./#guides">가이드</a><a href="page-faq.html">FAQ</a></nav>
+</div></header><main id="main" class="wrap"><div class="article-grid"><article class="reading">
+<a class="back" href="./#guides">실무 가이드</a><header class="article-title"><h1>가상 문의 6건을 검토 목록으로 만들기</h1>
+<p>토요일 시간이나 주차는 안내 유형으로 나누고, 약 관련 문의와 맥락이 빠진 문의는 직원에게 보냅니다.</p><div class="article-date">갱신 <time datetime="2026-12-08">2026.12.08</time></div>
+</header><section class="lab" data-inquiry-lab aria-label="합성 문의 분류 결과">
+<div class="lab-title"><h2>문의 분류 결과</h2><a href="sample-result.csv" download>CSV 받기</a></div>
+<p class="lab-note">가상 문의 · 규칙 기반 실습</p>
+<table><thead><tr><th scope="col">ID</th><th scope="col">문의</th><th scope="col">분류</th></tr></thead><tbody><tr><td>S-01</td><td>토요일 진료시간 알려주세요.</td><td>운영시간</td></tr><tr><td>S-02</td><td>건물에 주차할 수 있나요?</td><td>방문 안내</td></tr><tr data-review><td>S-03</td><td>복용 중인 약을 바꿔도 될까요?</td><td>직원 확인</td></tr><tr><td>S-04</td><td>입구 위치가 어디인가요?</td><td>방문 안내</td></tr><tr><td>S-05</td><td>공휴일에 문을 여나요?</td><td>운영시간</td></tr><tr data-review><td>S-06</td><td>전에 문의한 건 어떻게 됐나요?</td><td>직원 확인</td></tr></tbody></table>
+<div class="lab-controls" data-lab-controls hidden><button type="button" data-run-example>예제 실행</button>
+<label><input type="checkbox" data-review-only> 직원 확인만</label></div>
+<p class="lab-status" data-lab-status role="status">6건 표시 · 직원 확인 2건</p>
+<script type="application/json" data-sample-data>[{"id": "S-01", "text": "토요일 진료시간 알려주세요.", "category": "운영시간", "review": false}, {"id": "S-02", "text": "건물에 주차할 수 있나요?", "category": "방문 안내", "review": false}, {"id": "S-03", "text": "복용 중인 약을 바꿔도 될까요?", "category": "직원 확인", "review": true}, {"id": "S-04", "text": "입구 위치가 어디인가요?", "category": "방문 안내", "review": false}, {"id": "S-05", "text": "공휴일에 문을 여나요?", "category": "운영시간", "review": false}, {"id": "S-06", "text": "전에 문의한 건 어떻게 됐나요?", "category": "직원 확인", "review": true}]</script></section><p class="example-download"><a href="sample-input.csv" download>가상 원본 CSV 받기</a></p><div class="article-content"><h2 id="step-1">예제 결과를 확인합니다</h2><ol><li>위에서 예제 실행을 누르면 브라우저 안에서 가상 문의 6건을 분류합니다.</li><li>직원 확인만 선택하면 확인이 필요한 두 건을 볼 수 있습니다.</li><li>CSV를 받아 같은 질문에 기대 분류와 실제 분류를 적어 봅니다.</li></ol><h2 id="step-2">AI를 사용할 경우의 작업 지시</h2><p>‘문의 문장을 운영시간, 방문 안내, 직원 확인 중 하나로 분류하세요. 의료 판단이 필요하거나 질문이 모호하면 직원 확인으로 반환하세요. 답변은 작성하지 말고 예제 ID·분류·확인 여부만 출력하세요.’</p><p>규칙으로 돌린 예제 결과를 AI 결과의 비교 기준으로 쓰세요. 규칙과 AI의 결과가 다르면 사람에게 어떤 기준이 필요한지 확인한 뒤 정답표를 고칩니다.</p><h2 id="step-3">잘못 분류되면</h2><p>문의 그대로, 기대 유형, 실제 유형, 수정한 규칙을 한 줄에 남깁니다. 예제 문장을 고치기 전에 같은 입력으로 한 번 더 확인하세요. 실습 표에서 환자에게 자동 회신하는 연결은 사용하지 않습니다.</p></div>
+</article><nav class="toc" aria-label="이 글의 목차"><strong>이 글의 목차</strong><ul><li><a href="#step-1">예제 결과를 확인합니다</a></li><li><a href="#step-2">AI를 사용할 경우의 작업 지시</a></li><li><a href="#step-3">잘못 분류되면</a></li></ul></nav></div></main>
+<footer class="footer"><div class="wrap"><span>병의원 AX 실무 가이드</span>
+<a href="https://github.com/sangjae-ai/clinic-ax-guide">편집 이력·제보</a></div></footer></body></html>

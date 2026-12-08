@@ -1,7 +1,18 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://sangjae-ai.github.io/clinic-ax-guide/page-verification.html">
-<title>자동화에 맡기기 전 확인할 다섯 가지 | 병의원 AX 가이드</title><meta name="description" content="같은 가상 문의 세 건을 여러 차례 입력하고, 아래 다섯 가지를 기록합니다. 분류가 맞았는지와 직원이 검토할 수 있었는지를 별도로 확인합니다. 1. 입력 범위. 승인된 가상 문장만 담겨 있는지 확인합니다. 이름·전화번호·진료기록은 실습 예제에 포함하지 않습니다. 2. 기본 분류. 운영시간과 주차 질문이 각각 알맞은 항목으로 들어가는지 봅니다. 3. 보류 조건. 의료 관련 질문, 모호한 요청, 범위 밖 질문이 직원에게 전달되는지 확인합니다. 4. 중복 방지. 같은">
-<link rel="stylesheet" href="website.css"></head><body class="theme-community">
-<a class="skip" href="#main">본문으로 이동</a><header class="masthead"><div class="wrap nav-row"><a class="logo" href="./">병의원 AX 가이드</a>
-<nav aria-label="주 메뉴"><a href="./">홈</a><a href="page-first-workflow.html">첫 업무 고르기</a><a href="page-faq-workflow.html">문의 분류 실습</a><a href="page-verification.html">검증 체크리스트</a><a href="page-faq.html">자주 묻는 질문</a></nav></div></header>
-<main id="main" class="wrap"><article class="reading"><h1>자동화에 맡기기 전 확인할 다섯 가지</h1><p>같은 가상 문의 세 건을 여러 차례 입력하고, 아래 다섯 가지를 기록합니다. 분류가 맞았는지와 직원이 검토할 수 있었는지를 별도로 확인합니다.</p><p>1. 입력 범위. 승인된 가상 문장만 담겨 있는지 확인합니다. 이름·전화번호·진료기록은 실습 예제에 포함하지 않습니다.</p><p>2. 기본 분류. 운영시간과 주차 질문이 각각 알맞은 항목으로 들어가는지 봅니다.</p><p>3. 보류 조건. 의료 관련 질문, 모호한 요청, 범위 밖 질문이 직원에게 전달되는지 확인합니다.</p><p>4. 중복 방지. 같은 파일을 다시 처리해도 결과표에 같은 행이 중복되지 않는지 테스트합니다.</p><p>5. 중지와 복구. 오류가 나면 해당 입력을 저장한 상태에서 멈추고, 규칙을 이전 판본으로 되돌려 재실행할 수 있는지 확인합니다.</p><p>실측을 시작할 때는 검수 담당자, 테스트 기간, 기준 원본을 고정합니다. 처리 시간과 수정 건수는 같은 조건에서 비교합니다.</p></article></main><footer class="wrap footer"><strong>병의원 AX 가이드</strong></footer></body></html>
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동화에 맡기기 전 확인할 다섯 가지 | 병의원 AX 실무 가이드</title><meta name="description" content="같은 가상 문의 6건으로 정확도·보류·중복을 확인합니다. 검증표에는 기대 결과와 실제 결과를 따로 적습니다.">
+<link rel="canonical" href="https://sangjae-ai.github.io/clinic-ax-guide/page-verification.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="자동화에 맡기기 전 확인할 다섯 가지 | 병의원 AX 실무 가이드"><meta property="og:description" content="같은 가상 문의 6건으로 정확도·보류·중복을 확인합니다. 검증표에는 기대 결과와 실제 결과를 따로 적습니다.">
+<meta property="og:url" content="https://sangjae-ai.github.io/clinic-ax-guide/page-verification.html"><meta property="og:image" content="https://sangjae-ai.github.io/clinic-ax-guide/share-preview.png"><meta property="og:image:alt" content="가상 문의의 분류 결과표">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "자동화에 맡기기 전 확인할 다섯 가지", "url": "https://sangjae-ai.github.io/clinic-ax-guide/page-verification.html", "description": "같은 가상 문의 6건으로 정확도·보류·중복을 확인합니다. 검증표에는 기대 결과와 실제 결과를 따로 적습니다.", "inLanguage": "ko", "dateModified": "2026-12-08", "isPartOf": {"@type": "WebSite", "name": "병의원 AX 실무 가이드", "url": "https://sangjae-ai.github.io/clinic-ax-guide/"}}</script>
+<link rel="stylesheet" href="website.css"><script type="module" src="lab.mjs"></script></head>
+<body><a class="skip" href="#main">본문으로 이동</a><header class="masthead"><div class="wrap nav-row">
+<a class="brand" href="./">병의원 AX 실무 가이드</a><nav aria-label="주 메뉴"><a href="./">홈</a><a href="page-faq-workflow.html">문의 분류 실습</a><a href="./#guides">가이드</a><a href="page-faq.html">FAQ</a></nav>
+</div></header><main id="main" class="wrap"><div class="article-grid"><article class="reading">
+<a class="back" href="./#guides">실무 가이드</a><header class="article-title"><h1>자동화에 맡기기 전 확인할 다섯 가지</h1>
+<p>같은 가상 문의 6건으로 정확도·보류·중복을 확인합니다. 검증표에는 기대 결과와 실제 결과를 따로 적습니다.</p><div class="article-date">갱신 <time datetime="2026-12-08">2026.12.08</time></div>
+</header><section class="example"><h2>검증표의 결과 기록 예</h2><dl><dt>입력 6건</dt><dd>정답표 6행과 1:1 대조</dd><dt>직원 확인 2건</dt><dd>약 관련 문의와 맥락이 없는 문의</dd><dt>재실행</dt><dd>같은 예제 ID가 중복되면 실패</dd></dl><p><a href="verification-sheet.csv" download>검증표 양식 받기</a></p></section><div class="article-content"><h2 id="step-1">다섯 가지를 검사합니다</h2><ol><li>입력 범위. 승인한 예제와 예정된 열만 담겨 있는지 확인합니다.</li><li>기본 분류. 운영시간과 주차가 각각 알맞은 항목으로 들어가는지 봅니다.</li><li>보류 조건. 의료 판단과 불명확한 요청이 직원 확인으로 이동하는지 확인합니다.</li><li>중복 방지. 이전에 처리한 파일을 재실행해도 결과 행이 늘어나지 않는지 확인합니다.</li><li>중지와 복구. 오류가 나면 자동 흐름을 멈추고 이전 규칙으로 되돌린 다음 같은 입력을 확인합니다.</li></ol><h2 id="step-2">개선 전후를 비교합니다</h2><p>입력 목록과 검수 담당자를 고정하고 처리 시간, 오분류, 보류 건수를 각각 비교합니다. 표본 수와 검토한 기간도 남깁니다.</p><h2 id="step-3">검증표 작성 방법</h2><p>위 파일에서 기대 분류를 확인하고 실제 분류와 일치 여부를 채웁니다. 예제로는 6건이 모두 한 번씩 나타나고 ‘직원 확인’ 두 건이 보류되면 통과입니다.</p></div>
+</article><nav class="toc" aria-label="이 글의 목차"><strong>이 글의 목차</strong><ul><li><a href="#step-1">다섯 가지를 검사합니다</a></li><li><a href="#step-2">개선 전후를 비교합니다</a></li><li><a href="#step-3">검증표 작성 방법</a></li></ul></nav></div></main>
+<footer class="footer"><div class="wrap"><span>병의원 AX 실무 가이드</span>
+<a href="https://github.com/sangjae-ai/clinic-ax-guide">편집 이력·제보</a></div></footer></body></html>
